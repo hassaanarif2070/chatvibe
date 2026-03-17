@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insta Chat Clean</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container" id="appContainer">
+        
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="header-left">
+                <i class="fas fa-chevron-left back-icon"></i>
+                <div class="user-profile">
+                    <div class="avatar-wrapper" id="headerAvatarWrapper">
+                        <div class="story-ring">
+                            <img id="headerAvatar" src="https://ui-avatars.com/api/?name=User&background=0D8ABC&color=fff" class="avatar-img" alt="User">
+                            <div class="online-dot hidden" id="onlineDot"></div>
+                        </div>
+                    </div>
+                    <div class="user-info">
+                        <h3 id="headerUsername">User</h3>
+                        <!-- Only "Typing..." text here -->
+                        <span class="active-status" id="headerStatus">Active now</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-right">
+                <i class="fas fa-moon" id="themeToggle" title="Dark Mode"></i>
+                <i class="fas fa-search" id="searchToggle" title="Search"></i>
+            </div>
+        </header>
+
+        <!-- Search Bar -->
+        <div class="search-bar" id="searchBar">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="searchInput" placeholder="Search messages...">
+            <i class="fas fa-times close-search" id="closeSearch"></i>
+        </div>
+
+        <!-- Chat Window -->
+        <main class="chat-window" id="chatWindow">
+            <div id="messageList"></div>
+            
+            <div class="unread-divider hidden" id="unreadDivider">
+                <span>New Messages</span>
+            </div>
+
+            <!-- Visual Typing Indicator (No Text) -->
+            <div id="typingIndicator" class="typing-indicator hidden">
+                <span class="dots"><span>.</span><span>.</span><span>.</span></span>
+            </div>
+
+            <button class="scroll-top-btn" id="scrollTopBtn"><i class="fas fa-arrow-up"></i></button>
+        </main>
+
+        <!-- Bottom Input Area -->
+        <footer class="input-area">
+            
+            <!-- Reply Preview Bar -->
+            <div class="reply-bar" id="replyBar">
+                <div class="reply-content">
+                    <div class="reply-line"></div>
+                    <div class="reply-text">
+                        <span id="replyingToName">Replying to...</span>
+                        <span id="replyingToText">Message preview</span>
+                    </div>
+                </div>
+                <i class="fas fa-times close-reply" onclick="cancelReply()"></i>
+            </div>
+
+            <!-- Image Preview Area -->
+            <div class="image-preview-area" id="imagePreviewArea">
+                <div class="preview-container">
+                    <img id="previewImage" src="" alt="Preview">
+                    <button class="remove-preview-btn" onclick="removeImagePreview()"><i class="fas fa-times"></i></button>
+                </div>
+                <input type="text" id="captionInput" class="caption-input" placeholder="Write a caption...">
+            </div>
+
+            <!-- Settings Row -->
+            <div class="settings-row" id="settingsRow">
+                <input type="text" id="usernameInput" class="settings-username" placeholder="Username" value="User">
+                <div class="avatar-selector">
+                    <span>Avatar:</span>
+                    <button class="avatar-btn" onclick="setAvatar('https://ui-avatars.com/api/?name=User&background=0D8ABC&color=fff')">Blue</button>
+                    <button class="avatar-btn" onclick="setAvatar('https://ui-avatars.com/api/?name=User&background=C13584&color=fff')">Pink</button>
+                    <button class="clear-link" onclick="clearChat()">Clear Chat</button>
+                </div>
+            </div>
+
+            <input type="file" id="imageInput" accept="image/*" hidden>
+
+            <div class="message-box">
+                <button class="icon-btn" onclick="toggleSettings()"><i class="fas fa-cog"></i></button>
+                <button class="icon-btn" onclick="insertGIF()"><i class="fas fa-gift"></i></button>
+                <button class="icon-btn" onclick="document.getElementById('imageInput').click()"><i class="fas fa-camera"></i></button>
+                
+                <textarea id="messageInput" class="message-input" placeholder="Message..." rows="1"></textarea>
+                
+                <button class="icon-btn"><i class="far fa-sticky-note"></i></button>
+                <button class="icon-btn"><i class="far fa-heart"></i></button>
+                
+                <button class="send-btn" id="sendBtn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Context Menu -->
+    <div class="context-menu" id="contextMenu">
+        <div class="context-item" onclick="copyMessage()">Copy</div>
+        <div class="context-item" onclick="deleteMessageAction()">Delete</div>
+        <div class="context-item" onclick="replyMessageAction()">Reply</div>
+        <div class="context-item" onclick="starMessageAction()">Star Message</div>
+        <div class="context-item" onclick="forwardMessageAction()">Forward</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
